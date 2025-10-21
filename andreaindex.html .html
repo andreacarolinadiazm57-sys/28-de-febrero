@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>28 de Febrero - Una Fecha Única</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+        }
+
+        .date-display {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: pulse 2s infinite;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        .card p {
+            margin-bottom: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .historical-events {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .historical-events h2 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+
+        .historical-events p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .curiosities {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .curiosities h2 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+
+        .curiosities p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .leap-year-section {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .leap-year-section h2 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .leap-year-section p {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .calendar-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .calendar-info h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .calendar-info p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+        }
+
+        .fun-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .fact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .fact-item:hover {
+            transform: scale(1.05);
+        }
+
+        .fact-item h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .fact-item p {
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd700 0%, #ffed4e 100%);
+            color: #333;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .date-display {
+                font-size: 3rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>28 de Febrero</h1>
+            <p class="subtitle">Una fecha especial en el calendario</p>
+            <div class="date-display">28/02</div>
+        </header>
+
+        <div class="content-grid">
+            <div class="card">
+                <h2>¿Por qué es especial?</h2>
+                <p>El <span class="highlight">28 de febrero</span> es una fecha única en el calendario gregoriano, ya que marca el último día del mes más corto del año en los años comunes.</p>
+                <p>Esta fecha tiene una particularidad especial: en los años bisiestos, es seguida por el 29 de febrero, convirtiendo febrero en un mes de 29 días en lugar de 28.</p>
+                <p>Para muchas personas nacidas un 29 de febrero, el 28 de febrero se convierte en su fecha de celebración durante los años no bisiestos.</p>
+            </div>
+
+            <div class="card historical-events">
+                <h2>Eventos Históricos</h2>
+                <p><strong>1986:</strong> El primer ministro sueco Olof Palme fue asesinado en Estocolmo, un crimen que conmocionó al mundo.</p>
+                <p><strong>1922:</strong> Egipto declaró su independencia del Reino Unido, terminando con décadas de protectorado británico.</p>
+                <p><strong>1935:</strong> Se inventó el nylon, revolucionando la industria textil y química mundial.</p>
+                <p><strong>1953:</strong> James Watson y Francis Crick anunciaron que habían determinado la estructura de doble hélice del ADN.</p>
+            </div>
+
+            <div class="card curiosities">
+                <h2>Curiosidades</h2>
+                <p>En la cultura popular, el 28 de febrero a menudo se asocia con la <strong>anticipación</strong> del año bisiesto que ocurre cada cuatro años.</p>
+                <p>Es el día 59 del año en el calendario gregoriano (60 en años bisiestos), quedando 306 días para que termine el año.</p>
+                <p>Algunas tradiciones consideran que nacer el 28 de febrero trae <strong>buena suerte</strong>, ya que es el último día antes del "día extra" de los años bisiestos.</p>
+            </div>
+
+            <div class="leap-year-section">
+                <h2>🗓️ El Contexto de los Años Bisiestos</h2>
+                <p>El 28 de febrero cobra especial significado en el contexto de los años bisiestos. Cada cuatro años (con algunas excepciones), febrero tiene 29 días en lugar de 28.</p>
+                <p>Esta adición es necesaria para mantener nuestro calendario alineado con el año solar, que dura aproximadamente 365.25 días.</p>
+            </div>
+        </div>
+
+        <div class="calendar-info">
+            <h3>📅 Información del Calendario</h3>
+            <p><strong>Posición en el año:</strong> Último día de febrero en años comunes</p>
+            <p><strong>Estaciones:</strong> Final del invierno en el hemisferio norte, final del verano en el hemisferio sur</p>
+            <p><strong>Signo zodiacal:</strong> Piscis (del 19 de febrero al 20 de marzo)</p>
+        </div>
+
+        <div class="fun-facts">
+            <div class="fact-item">
+                <h4>🎂 Cumpleaños</h4>
+                <p>Las personas nacidas el 28 de febrero son Piscis y se dice que son creativas e intuitivas</p>
+            </div>
+            <div class="fact-item">
+                <h4>🌍 Mundial</h4>
+                <p>En algunos países, el 28 de febrero se celebra el "Día de la Conciencia sobre las Enfermedades Raras"</p>
+            </div>
+            <div class="fact-item">
+                <h4>📈 Estadística</h4>
+                <p>Es uno de los días menos comunes para nacer, junto con el 29 de febrero</p>
+            </div>
+            <div class="fact-item">
+                <h4>🎭 Cultural</h4>
+                <p>En la literatura, a menudo simboliza transición y cambio</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>El 28 de febrero: una fecha que marca el final y anticipa nuevos comienzos</p>
+            <p><em>"Cada fecha tiene su historia, y el 28 de febrero es especialmente única"</em></p>
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.3);">
+                <h3 style="color: #ffd700; margin-bottom: 15px; font-size: 1.3rem;">📞 Contacto</h3>
+                <p><strong>Andrea Díaz</strong></p>
+                <p>📱 Teléfono: <a href="tel:3228136730" style="color: #ffd700; text-decoration: none;">3228136730</a></p>
+                <p>📧 Email: <a href="mailto:andreacarolinadiazm57@gmail.com" style="color: #ffd700; text-decoration: none;">andreacarolinadiazm57@gmail.com</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Agregar efecto de parallax suave
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('header');
+            if (header) {
+                header.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Animación de entrada para las tarjetas
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Efecto de hover interactivo para los datos curiosos
+        document.querySelectorAll('.fact-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.background = 'rgba(255, 255, 255, 0.2)';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.background = 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+    </script>
+</body>
+</html>
